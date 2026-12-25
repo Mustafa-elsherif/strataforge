@@ -2,11 +2,17 @@
 
 **Searches for concrete mixes that are strong enough, cheaper and lighter on carbon, and says how sure it is.**
 
-[**Open the demo**](https://strataforge-demo.onrender.com) · [API](https://strataforge-demo.onrender.com/docs) · [Architecture](docs/ARCHITECTURE.md) · [Science](docs/SCIENCE.md) · [Data](docs/DATA.md)
+[**Open the demo**](https://strataforge-demo.onrender.com) · [API](https://strataforge-demo.onrender.com/docs) · [Architecture](docs/ARCHITECTURE.md) · [Science](docs/SCIENCE.md) · [Data](docs/DATA.md) · [Releases](https://github.com/Mustafa-elsherif/strataforge/releases)
 
 *The demo runs on a free server that sleeps. The first visit takes about a minute.*
 
-Say how strong the concrete must be, and how much it may cost and emit. StrataForge tries thousands of mixes, drops those unlike anything that was ever measured, and shows the ones that cannot be improved in one respect without losing in another.
+| Try this in the demo | What you see |
+|---|---|
+| Ask for 25 MPa, at most $150 and 350 kg of CO₂ per cubic metre | About 1,280 mixes tried, 73 dropped as unlike anything measured, and the best trade-offs drawn as carbon against strength |
+| Choose one of them | What goes into a cubic metre of it, and the lower end of its strength |
+| Raise the strength | How much carbon the extra strength costs |
+
+Say how strong the concrete must be, and how much it may cost and emit. StrataForge tries more than a thousand mixes, drops those unlike anything that was ever measured, and shows the ones that cannot be improved in one respect without losing in another.
 
 ## What was measured
 
