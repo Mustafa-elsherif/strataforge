@@ -16,6 +16,7 @@ from .scientific import thermal_reference
 from .market import market_snapshot
 from .agents import review, provider_status
 from .limits import BodyLimit
+from .learned import available_models, pinn, crystal_cases, crystal_predict, diffusion_screen
 
 class Request(BaseModel):
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
@@ -37,6 +38,17 @@ class ThermalRequest(BaseModel):
     thickness:float=Field(.15,ge=.01,le=1)
     seconds:float=Field(3600,ge=0,le=86400)
     amplitude:float=Field(20,ge=0,le=80)
+class LearnedThermalRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
+    time:float=Field(.5,ge=0,le=1)
+class DiffusionRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
+    count:int=Field(128,ge=16,le=256)
+    seed:int=Field(42,ge=0,le=2147483647)
+    target_mpa:float=Field(20,ge=5,le=80)
+    age_days:int=Field(28,ge=1,le=365)
+    max_cost:float=Field(150,gt=0,le=1000)
+    max_carbon:float=Field(350,gt=0,le=2000)
 class ReviewRequest(BaseModel):
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
     target_mpa:float=Field(25,ge=5,le=80)
@@ -71,8 +83,28 @@ def create_app(data_path=None,fixture_mode=False):
     def thermal(r:ThermalRequest):return thermal_reference(r.diffusivity,r.thickness,r.seconds,r.amplitude)
     @app.get('/api/market')
     def market():return market_snapshot()
+    @app.get('/api/models')
+    def learned_models():return available_models()
+    @app.post('/api/pinn')
+    def learned_heat(r:LearnedThermalRequest):
+        try:return pinn(r.time)
+        except FileNotFoundError as e:raise HTTPException(503,'Research model export unavailable') from e
+    @app.get('/api/crystals')
+    def crystals():
+        try:return crystal_cases()
+        except FileNotFoundError as e:raise HTTPException(503,'Research model export unavailable') from e
+    @app.get('/api/crystals/{index}')
+    def crystal(index:int):
+        try:return crystal_predict(index)
+        except IndexError as e:raise HTTPException(404,'Unknown held-out case') from e
+        except FileNotFoundError as e:raise HTTPException(503,'Research model export unavailable') from e
+    @app.post('/api/diffusion')
+    def learned_diffusion(r:DiffusionRequest):
+        if 'SYNTHETIC' in app.state.model.source:raise HTTPException(503,'Measured-data screening required')
+        try:return diffusion_screen(app.state.model,r.count,r.seed,r.age_days,r.target_mpa,r.max_cost,r.max_carbon)
+        except FileNotFoundError as e:raise HTTPException(503,'Research model export unavailable') from e
     @app.get('/api/capabilities')
-    def caps():return {'version':__version__,'llm':provider_status(),'physics':'monotonic strength comparator and analytical heat equation','crystal':'offline graph research','diffusion':'offline adapter','cost':'scenario estimates, not quotes'}
+    def caps():return {'version':__version__,'llm':provider_status(),'physics':'monotonic strength comparator and analytical heat equation','crystal':'held-out graph inference when export installed','diffusion':'concrete recipe DDPM when export installed','cost':'scenario estimates, not quotes'}
     @app.post('/api/review')
     def agent_review(r:ReviewRequest):
         result=discover(app.state.model,r.target_mpa,r.age_days,r.max_cost,r.max_carbon,1000,42)

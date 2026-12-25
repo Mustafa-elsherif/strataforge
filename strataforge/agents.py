@@ -4,11 +4,11 @@ from urllib.request import urlopen,Request
 from threading import Lock
 LOCK=Lock()
 def provider_status():
-    return 'configured, not automatically verified' if os.getenv('STRATAFORGE_LLM_KEY') and os.getenv('STRATAFORGE_LLM_MODEL') else 'not configured; deterministic review active'
+    return 'configured, not automatically verified' if os.getenv('STRATAFORGE_LLM_KEY') and os.getenv('STRATAFORGE_LLM_MODEL') and os.getenv('STRATAFORGE_ENABLE_PAID_LLM')=='1' else 'not configured; deterministic review active'
 def review(result):
     core=dict(agents=result.get('agents',[]),candidate_count=len(result.get('candidates',[])),limits=result.get('limitations','No candidates.'),mode='deterministic',lab_validation_required=True)
     key=os.getenv('STRATAFORGE_LLM_KEY');model=os.getenv('STRATAFORGE_LLM_MODEL')
-    if not key or not model:return core
+    if not key or not model or os.getenv('STRATAFORGE_ENABLE_PAID_LLM')!='1':return core
     if not LOCK.acquire(blocking=False):return dict(core,provider_status='busy')
     try:
         evidence={'candidate_count':core['candidate_count'],'evaluated':result.get('evaluated',0),'feasible':result.get('feasible',0),'limits':core['limits']}
