@@ -1,0 +1,12 @@
+{
+  "model": "HeatPINN",
+  "equation": "u_t=0.1*u_xx",
+  "domain": "dimensionless x,t in [0,1]; exact initial/boundary constraints",
+  "rmse": 0.00025047146482393146,
+  "mae": 0.00018777864170260727,
+  "grid_points": 2601,
+  "last_training_residual_mse": 0.0000057891811593435705,
+  "scope": "Mathematical verification, not measured material validation",
+  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51760515317",
+  "source_commit": "21aa6d72c454eb8fee5de6eef34a4a58a000f5c6"
+}

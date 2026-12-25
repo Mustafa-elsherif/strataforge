@@ -28,6 +28,9 @@ GitHub Actions trained on 653 rows, calibrated on 185 and tested on 192 recipe-g
 ## v0.2 Scientific Studio
 Apple-inspired original light interface with native system fonts, adaptive two-stage screening, physics-inspired monotonic neural comparator, analytical thermal model, public monthly market indices, optional LLM research review, and offline PINN/GNN/DDPM workflows. See [scientific tracks](docs/SCIENCE.md). Upstream MatterGen is documented but not installed or executed. No market quotes, universal carbon factors or validated material thermal properties are claimed.
 
+## Scientific research results
+GNN on Matbench phonons: MAE 84.77 cm⁻¹ versus median baseline 299.12 (custom formula-group holdout). Heat PINN: RMSE 0.0002505 against dimensionless analytical reference. Concrete DDPM: 223/512 samples pass initial constraints. See [science report](docs/SCIENCE.md), [workflow](https://github.com/Mustafa-elsherif/strataforge/actions/runs/51760515317), and `benchmarks/`. Separate optional MatterGen local adapter and offline small open-weight LLM reviewer are provided; neither implies production-grade agents or validated novel materials.
+
 ## Scientific limitations and roadmap
 The dataset contains 1,030 measured concrete strengths, not material thermal resistance, durability, biodegradation or synthesis feasibility. Model uncertainty is marginal, not a guarantee on selected candidates. Costs and carbon coefficients are placeholders editable by the user, not current market quotes or verified EPDs. No construction use is approved. GNN, PINN and formulation DDPM have separate research workflows; atomic diffusion, validated multiphysics, full-text/patent ingestion, distributed graph storage, autonomous LLM agents and IP novelty review remain unverified or absent. See [architecture](docs/ARCHITECTURE.md) and [data](docs/DATA.md).
 

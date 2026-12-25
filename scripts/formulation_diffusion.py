@@ -27,5 +27,7 @@ def main():
     binder=samples[:,:3].sum(1);ratio=samples[:,3]/np.maximum(binder,1);mass=samples.sum(1)
     valid=np.all(samples>=0,axis=1)&np.all(samples>=raw.min(0),axis=1)&np.all(samples<=raw.max(0),axis=1)&(binder>=230)&(binder<=600)&(ratio>=.30)&(ratio<=.65)&(mass>=1900)&(mass<=2600)&(samples[:,0]>=100)
     result=dict(model='7-dimensional DDPM denoising network',dataset='UCI concrete, training recipes only',training_rows=len(tr),generated=len(samples),screening_pass=int(valid.sum()),screening_fraction=float(valid.mean()),last_noise_mse=float(loss.detach()),scope='Offline composition vectors only, not molecular or crystal diffusion; no claim of novelty, strength or practical feasibility')
+    from scripts.export_utils import save_export
+    save_export('diffusion',{'layers':[[l.weight.detach().numpy().tolist(),l.bias.detach().numpy().tolist()] for l in model if isinstance(l,nn.Linear)],'mean':mu.tolist(),'scale':sd.tolist(),'beta':beta.tolist()})
     out=Path('artifacts');out.mkdir(exist_ok=True);(out/'diffusion-report.json').write_text(json.dumps(result,indent=2));print('DIFFUSION_JSON='+json.dumps(result))
 if __name__=='__main__':main()

@@ -1,0 +1,13 @@
+{
+  "model": "periodic minimum-image crystal message passing GNN",
+  "dataset": "matbench_phonons",
+  "rows": 1265,
+  "train": 1006,
+  "test": 259,
+  "mae_cm_1": 84.76846313476562,
+  "median_baseline_mae_cm_1": 299.1158752441406,
+  "split": "reduced-formula grouped holdout, custom not official Matbench folds",
+  "scope": "DFPT-derived phonon peak; not experimental measurements or concrete strength; <=48 sites, no periodic self-images",
+  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51760515317",
+  "source_commit": "21aa6d72c454eb8fee5de6eef34a4a58a000f5c6"
+}

@@ -1,0 +1,25 @@
+name: Open weight research reviewers
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/llm_research.py'
+      - '.github/workflows/llm.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install 'transformers>=4.48,<5'
+      - run: python -m scripts.llm_research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llm-research-evidence
+          path: artifacts/llm-*.json

@@ -45,5 +45,14 @@ def main():
     model.eval()
     with torch.no_grad():pred=np.concatenate([(model(z[ids],m[ids],r[ids]).numpy()*sd+mean) for ids in np.array_split(te,max(1,len(te)//24))])
     result=dict(model='periodic minimum-image crystal message passing GNN',dataset='matbench_phonons',rows=len(y),train=len(tr),test=len(te),mae_cm_1=float(mean_absolute_error(y[te],pred)),median_baseline_mae_cm_1=float(mean_absolute_error(y[te],np.full(len(te),np.median(y[tr])))),split='reduced-formula grouped holdout, custom not official Matbench folds',scope='DFPT-derived phonon peak; not experimental measurements or concrete strength; <=48 sites, no periodic self-images')
+    from scripts.export_utils import save_export
+    # Three held-out structures only; model weights and input graph, not test labels for fitting.
+    selected=te[np.linspace(0,len(te)-1,3,dtype=int)]
+    cases=[]
+    for index in selected:
+        z0=z[index].numpy();n=int(m[index].sum());r0=r[index,:n,:n].numpy()
+        with torch.no_grad(): expected=float(model(z[index:index+1],m[index:index+1],r[index:index+1])[0]*sd+mean)
+        cases.append({'formula':groups[index],'atomic_numbers':z0[:n].tolist(),'edges':r0.tolist(),'target_cm_1':float(y[index]),'reference_prediction':expected})
+    save_export('gnn',{'state':{k:v.detach().cpu().numpy().tolist() for k,v in model.state_dict().items()},'mean':mean,'scale':sd,'cases':cases})
     out=Path('artifacts');out.mkdir(exist_ok=True);(out/'gnn-report.json').write_text(json.dumps(result,indent=2));print('GNN_JSON='+json.dumps(result))
 if __name__=='__main__':main()

@@ -22,4 +22,13 @@ for c in r["candidates"]:
 s=call("/api/simulate",{"masses":[r["candidates"][0]["ingredients"][k] for k in ["cement","slag","fly_ash","water","superplasticizer","coarse_aggregate","fine_aggregate"]]})
 assert abs(sum(s["volume_fractions"])-1)<1e-9 and s["reuss_gpa"]<=s["voigt_gpa"]
 assert call("/api/graph")["nodes"]
+if h.get('version')=='0.2.0':
+    thermal=call('/api/thermal',{})
+    assert thermal['max_rise_c']<20
+    review=call('/api/review',{'target_mpa':15})
+    assert review['lab_validation_required']
+    market=call('/api/market')
+    assert len(market['series'])==2
+    print('MARKET_STATUS='+json.dumps(market))
+    print('V2_VERIFIED=thermal, review, market endpoint')
 print("LIVE_VERIFIED="+json.dumps({"rows":b["rows"],"evaluated":r["evaluated"],"feasible":r["feasible"],"returned":len(r["candidates"]),"ensemble":b["ensemble"],"coverage":b["test_coverage"],"simulation":True,"graph":True}))
