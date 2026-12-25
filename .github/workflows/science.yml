@@ -1,0 +1,50 @@
+name: Scientific model research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/pinn_heat.py'
+      - 'scripts/crystal_gnn.py'
+      - 'scripts/formulation_diffusion.py'
+      - '.github/workflows/science.yml'
+permissions:
+  contents: read
+jobs:
+  pinn_diffusion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.acquire_data
+      - run: python -m scripts.pinn_heat
+      - run: python -m scripts.formulation_diffusion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: physics-diffusion-report
+          path: artifacts/*-report.json
+  crystal_gnn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install matminer scikit-learn
+      - run: python -m scripts.crystal_gnn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-gnn-report
+          path: artifacts/gnn-report.json
