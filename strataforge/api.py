@@ -12,6 +12,10 @@ from .model import Predictor
 from .discovery import discover,DEFAULT_COST,DEFAULT_CARBON
 from .physics import simulate
 from .knowledge import graph,search
+from .scientific import thermal_reference
+from .market import market_snapshot
+from .agents import review, provider_status
+from .limits import BodyLimit
 
 class Request(BaseModel):
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
@@ -27,6 +31,19 @@ class SimRequest(BaseModel):
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
     masses:list[float]=Field(min_length=7,max_length=7)
 
+class ThermalRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
+    diffusivity:float=Field(.000001,ge=.00000001,le=.0001)
+    thickness:float=Field(.15,ge=.01,le=1)
+    seconds:float=Field(3600,ge=0,le=86400)
+    amplitude:float=Field(20,ge=0,le=80)
+class ReviewRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
+    target_mpa:float=Field(25,ge=5,le=80)
+    age_days:int=Field(28,ge=1,le=365)
+    max_cost:float=Field(150,gt=0,le=1000)
+    max_carbon:float=Field(350,gt=0,le=2000)
+
 def create_app(data_path=None,fixture_mode=False):
     @asynccontextmanager
     async def lifespan(app):
@@ -36,6 +53,7 @@ def create_app(data_path=None,fixture_mode=False):
         else:raise RuntimeError('Measured dataset missing: run python -m scripts.acquire_data; fixture mode explicitly opt-in')
         app.state.model=Predictor(df,source);yield
     app=FastAPI(title='StrataForge Materials Discovery',version=__version__,lifespan=lifespan)
+    app.add_middleware(BodyLimit,max_bytes=64_000)
     @app.get('/health')
     def health():return {'status':'ok','version':__version__,'source':app.state.model.source}
     @app.get('/api/benchmark')
@@ -49,6 +67,16 @@ def create_app(data_path=None,fixture_mode=False):
     def simulation(r:SimRequest):
         try:return simulate(r.masses)
         except ValueError as e:raise HTTPException(422,str(e)) from e
+    @app.post('/api/thermal')
+    def thermal(r:ThermalRequest):return thermal_reference(r.diffusivity,r.thickness,r.seconds,r.amplitude)
+    @app.get('/api/market')
+    def market():return market_snapshot()
+    @app.get('/api/capabilities')
+    def caps():return {'version':__version__,'llm':provider_status(),'physics':'monotonic strength comparator and analytical heat equation','crystal':'offline graph research','diffusion':'offline adapter','cost':'scenario estimates, not quotes'}
+    @app.post('/api/review')
+    def agent_review(r:ReviewRequest):
+        result=discover(app.state.model,r.target_mpa,r.age_days,r.max_cost,r.max_carbon,1000,42)
+        return review(result)
     @app.get('/api/graph')
     def knowledge():return graph()
     @app.get('/api/literature')
