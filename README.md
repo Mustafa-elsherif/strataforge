@@ -4,8 +4,6 @@
 
 [**Open the demo**](https://strataforge-demo.onrender.com) · [API](https://strataforge-demo.onrender.com/docs) · [Architecture](docs/ARCHITECTURE.md) · [Science](docs/SCIENCE.md) · [Data](docs/DATA.md)
 
-[![StrataForge's studio, with a concrete building beside the headline and the form where goals are set](docs/page.webp)](https://strataforge-demo.onrender.com)
-
 *The demo runs on a free server that sleeps. The first visit takes about a minute.*
 
 Say how strong the concrete must be, and how much it may cost and emit. StrataForge tries thousands of mixes, drops those unlike anything that was ever measured, and shows the ones that cannot be improved in one respect without losing in another.
