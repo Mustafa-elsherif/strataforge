@@ -1,46 +1,52 @@
-# StrataForge — Materials Discovery Engine
-**Research prototype by Mustafa Elsherif.**
+# StrataForge
 
-AI-assisted low-carbon concrete formulation screening with uncertainty-aware strength prediction and multi-objective optimization. This is not a claim of new material invention, structural certification, live market pricing, or laboratory validation.
+**Searches for concrete mixes that are strong enough, cheaper and lighter on carbon, and says how sure it is.**
 
-## Run
-```bash
-python -m venv .venv
-# activate the environment
+[**Open the demo**](https://strataforge-demo.onrender.com) · [API](https://strataforge-demo.onrender.com/docs) · [Architecture](docs/ARCHITECTURE.md) · [Science](docs/SCIENCE.md) · [Data](docs/DATA.md)
+
+[![StrataForge's studio, with a concrete building beside the headline and the form where goals are set](docs/page.webp)](https://strataforge-demo.onrender.com)
+
+*The demo runs on a free server that sleeps. The first visit takes about a minute.*
+
+Say how strong the concrete must be, and how much it may cost and emit. StrataForge tries thousands of mixes, drops those unlike anything that was ever measured, and shows the ones that cannot be improved in one respect without losing in another.
+
+## What was measured
+
+Strength is learned from 1,030 laboratory tests published by UCI. Mixes with the same recipe were kept on one side of the split, so the test holds only recipes that the model never saw.
+
+| Model | Mean error on 192 unseen tests |
+|---|---:|
+| Ridge regression | 7.74 MPa |
+| Network that must respect physics | 6.71 MPa |
+| Gradient boosting | 4.18 MPa |
+| Extra trees | 4.12 MPa |
+| **The ensemble in use** | **3.99 MPa** (R² 0.882) |
+
+Its 90% ranges held the truth 96.9% of the time on these tests. That promise does not extend to mixes that the search itself picked. [Full report](benchmarks/measured-report.json).
+
+Beside it are three smaller studies, each with a report in [`benchmarks/`](benchmarks):
+
+| Study | Result |
+|---|---|
+| Graph network, vibration of crystals (Matbench) | Mean error 84.8 cm⁻¹, against 299.1 for always guessing the median |
+| Network that solves the heat equation | Error 0.00025 against the exact solution |
+| Diffusion model that proposes mixes | 223 of 512 pass the first checks |
+
+## Run it
+
+```sh
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-python -m scripts.acquire_data
+python -m scripts.acquire_data                    # the UCI tests, checked by hash
 python -m scripts.benchmark
-uvicorn strataforge.api:app --host 127.0.0.1 --port 8000
+uvicorn strataforge.api:app --port 8000           # then open http://localhost:8000
+python -m pytest -q
 ```
-Open http://localhost:8000 or the [cloud demo](https://strataforge-demo.onrender.com); API docs `/docs`. Docker builds fetch the measured data and train on startup. To test without internet, `STRATAFORGE_FIXTURE=1 uvicorn strataforge.api:app` explicitly uses a synthetic fixture. Never treat fixture results as scientific evidence.
 
-## Implemented
-- Official UCI data ingestion, schema validation, hashes and source attribution.
-- Recipe-group-disjoint split, Ridge baseline, ExtraTrees and histogram gradient boosting ensemble, split conformal intervals and nearest-neighbor OOD screening.
-- Reproducible bounded candidate generation, non-dominated Pareto filtering, editable cost and emission scenario inputs, deterministic specialist modules.
-- Illustrative phase-volume and elastic bound calculation; 3D schematic composition visualization, not atomic simulation.
-- Curated evidence graph; optional OpenAlex metadata search; no bulk scraping or patent claims.
-- Custom responsive laboratory UI, JSON exports, FastAPI, Docker, CI and Render deployment specification.
+Without internet, `STRATAFORGE_FIXTURE=1` runs it on made-up data that is marked as such.
 
-## Verified measured benchmark
-GitHub Actions trained on 653 rows, calibrated on 185 and tested on 192 recipe-group-disjoint rows, using the UCI 1,030 measured experiments. The ensemble achieved MAE 3.9902 MPa, RMSE 5.3150 MPa and R² 0.8821. The 90% nominal split-conformal interval covered 96.875% of the held-out rows; this does not imply coverage for optimizer-selected recipes. [Report](benchmarks/measured-report.json) · [data provenance](benchmarks/data-provenance.json) · [CI](https://github.com/Mustafa-elsherif/strataforge/actions/runs/51759265668). Browser checks passed desktop and mobile against the explicitly synthetic test fixture.
+## What it is not
 
-## v0.2 Scientific Studio
-Apple-inspired original light interface with native system fonts, adaptive two-stage screening, physics-inspired monotonic neural comparator, analytical thermal model, public monthly market indices, optional LLM research review, and offline PINN/GNN/DDPM workflows. See [scientific tracks](docs/SCIENCE.md). Upstream MatterGen is documented but not installed or executed. No market quotes, universal carbon factors or validated material thermal properties are claimed.
+No mix from here has been made in a laboratory, and none may be built with. The data hold strength only: nothing on durability, fire or how easily a mix pours. Costs and carbon factors are examples that you can change, not quotes or certified declarations.
 
-## Scientific research results
-GNN on Matbench phonons: MAE 84.77 cm⁻¹ versus median baseline 299.12 (custom formula-group holdout). Heat PINN: RMSE 0.0002505 against dimensionless analytical reference. Concrete DDPM: 223/512 samples pass initial constraints. See [science report](docs/SCIENCE.md), [workflow](https://github.com/Mustafa-elsherif/strataforge/actions/runs/51760515317), and `benchmarks/`. The three fitted research models are exported as compressed non-executable JSON and served with NumPy. The online PINN, held-out crystal GNN and bounded concrete diffusion endpoints are available when exports are installed. The Qwen2.5-0.5B-Instruct offline research workflow generated three specialist responses; the public live review remains deterministic unless a separately authorized provider is configured. The optional MatterGen local adapter has not been run. Neither implies production-grade autonomous agents or validated novel materials.
-
-## Scientific limitations and roadmap
-The dataset contains 1,030 measured concrete strengths, not material thermal resistance, durability, biodegradation or synthesis feasibility. Model uncertainty is marginal, not a guarantee on selected candidates. Costs and carbon coefficients are placeholders editable by the user, not current market quotes or verified EPDs. No construction use is approved. GNN, PINN and formulation DDPM have separate research workflows; atomic diffusion, validated multiphysics, full-text/patent ingestion, distributed graph storage, autonomous LLM agents and IP novelty review remain unverified or absent. See [architecture](docs/ARCHITECTURE.md) and [data](docs/DATA.md).
-
-## Market evidence
-Direct BLS and FRED sources with dated snapshot fallback; actual supplier prices and verified product EPDs are not claimed. See [market provenance](docs/MARKET.md).
-
-## Additional geometry and physics research
-A separate fixed-topology glycerol heavy-atom coordinate diffusion experiment uses RDKit-computed ETKDG/MMFF conformers. Its held-out denoising MSE was 0.20734; 105 of 128 generated geometries passed a coarse distance screen. The actual generated heavy-atom coordinates are visualized in the web UI. [Report](benchmarks/molecular-report.json) · [workflow](https://github.com/Mustafa-elsherif/strataforge/actions/runs/51761767526). It is not a de novo molecule generator or experimental validation. The layered thermal solver uses an implicit conservative finite-volume method for constant material properties and fixed temperatures; it does not certify fire or mechanical performance.
-
-## Tests
-`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q`
-
-Project code rights reserved pending owner's license choice. Third-party licenses apply separately.
+Made by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). Data and libraries keep their own licences.
