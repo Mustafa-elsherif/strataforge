@@ -59,4 +59,4 @@ Without internet, `STRATAFORGE_FIXTURE=1` runs it on made-up data that is marked
 
 No mix from here has been made in a laboratory, and none may be built with. The data hold strength only: nothing on durability, fire or how easily a mix pours. Costs and carbon factors are examples that you can change, not quotes or certified declarations.
 
-Made by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). Data and libraries keep their own licences.
+Made by [Mustafa ElSherif](https://github.com/Mustafa-elsherif). Code under the [MIT licence](LICENSE). Data and libraries keep their own licences.
