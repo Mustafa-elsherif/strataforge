@@ -1,0 +1,25 @@
+name: Molecular geometry research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/molecular_diffusion.py'
+      - '.github/workflows/molecular.yml'
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install rdkit numpy
+      - run: python -m scripts.molecular_diffusion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: molecular-geometry-report
+          path: artifacts/molecular-report.json

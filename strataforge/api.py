@@ -13,6 +13,8 @@ from .discovery import discover,DEFAULT_COST,DEFAULT_CARBON
 from .physics import simulate
 from .knowledge import graph,search
 from .scientific import thermal_reference
+from .layered import layered_heat
+from .molecular import molecule_report
 from .market import market_snapshot
 from .agents import review, provider_status
 from .limits import BodyLimit
@@ -38,6 +40,15 @@ class ThermalRequest(BaseModel):
     thickness:float=Field(.15,ge=.01,le=1)
     seconds:float=Field(3600,ge=0,le=86400)
     amplitude:float=Field(20,ge=0,le=80)
+class LayeredRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
+    thickness_m:list[float]=Field(default_factory=lambda:[.075,.075],min_length=2,max_length=4)
+    conductivity:list[float]=Field(default_factory=lambda:[1.4,.25],min_length=2,max_length=4)
+    volumetric_capacity:list[float]=Field(default_factory=lambda:[2_000_000,1_000_000],min_length=2,max_length=4)
+    seconds:float=Field(3600,gt=0,le=86400)
+    initial_c:float=Field(20,ge=0,le=80)
+    left_c:float=Field(40,ge=0,le=100)
+    right_c:float=Field(20,ge=0,le=100)
 class LearnedThermalRequest(BaseModel):
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
     time:float=Field(.5,ge=0,le=1)
@@ -83,6 +94,14 @@ def create_app(data_path=None,fixture_mode=False):
     def thermal(r:ThermalRequest):return thermal_reference(r.diffusivity,r.thickness,r.seconds,r.amplitude)
     @app.get('/api/market')
     def market():return market_snapshot()
+    @app.post('/api/layered')
+    def layer_sim(r:LayeredRequest):
+        try:return layered_heat(r.thickness_m,r.conductivity,r.volumetric_capacity,r.seconds,r.initial_c,r.left_c,r.right_c)
+        except ValueError as e:raise HTTPException(422,str(e)) from e
+    @app.get('/api/molecule')
+    def molecule():
+        try:return molecule_report()
+        except FileNotFoundError as e:raise HTTPException(503,'Molecular research results not yet installed') from e
     @app.get('/api/models')
     def learned_models():return available_models()
     @app.post('/api/pinn')

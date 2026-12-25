@@ -37,6 +37,9 @@ The dataset contains 1,030 measured concrete strengths, not material thermal res
 ## Market evidence
 Direct BLS and FRED sources with dated snapshot fallback; actual supplier prices and verified product EPDs are not claimed. See [market provenance](docs/MARKET.md).
 
+## Additional geometry and physics research
+A separate fixed-topology glycerol heavy-atom coordinate diffusion experiment uses RDKit-computed ETKDG/MMFF conformers. It is not a de novo molecule generator or experimental validation. The layered thermal solver uses an implicit conservative finite-volume method for constant material properties and fixed temperatures; it does not certify fire or mechanical performance.
+
 ## Tests
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q`
 
