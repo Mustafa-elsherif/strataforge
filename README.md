@@ -12,6 +12,8 @@ Say how strong the concrete must be, and how much it may cost and emit. StrataFo
 
 Strength is learned from 1,030 laboratory tests published by UCI. Mixes with the same recipe were kept on one side of the split, so the test holds only recipes that the model never saw.
 
+![Error on recipes that it never saw. Mean absolute error in MPa on 192 tests. Shorter is better.](docs/diagrams/results.webp)
+
 | Model | Mean error on 192 unseen tests |
 |---|---:|
 | Ridge regression | 7.74 MPa |
@@ -29,6 +31,10 @@ Beside it are three smaller studies, each with a report in [`benchmarks/`](bench
 | Graph network, vibration of crystals (Matbench) | Mean error 84.8 cm⁻¹, against 299.1 for always guessing the median |
 | Network that solves the heat equation | Error 0.00025 against the exact solution |
 | Diffusion model that proposes mixes | 223 of 512 pass the first checks |
+
+## How it works
+
+![How it works. 1,030 tests: Real concrete, grouped by recipe. Ensemble: Strength, with a range. Search: Thousands of mixes. Limits: Unlike anything ever measured? (Dropped). Best trade-offs: None can improve without losing something.](docs/diagrams/how-it-works.webp)
 
 ## Run it
 
