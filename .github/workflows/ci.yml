@@ -1,0 +1,26 @@
+name: Research CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m scripts.acquire_data
+      - run: python -m scripts.benchmark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-benchmark
+          path: |
+            artifacts/measured-report.json
+            data/provenance.json
+      - run: docker build -t strataforge:ci .

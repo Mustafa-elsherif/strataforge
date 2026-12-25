@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: strataforge-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
