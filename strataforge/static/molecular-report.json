@@ -1,0 +1,78 @@
+{
+  "model": "E(3)-equivariant vector-score coordinate DDPM",
+  "molecule": "glycerol, fixed heavy-atom topology",
+  "computed_conformers": 256,
+  "train": 204,
+  "test": 52,
+  "heldout_noise_mse": 0.2073403000831604,
+  "generated": 128,
+  "screened": 105,
+  "example": {
+    "kind": "generated sample passing coarse geometric screening",
+    "symbols": [
+      "O",
+      "C",
+      "C",
+      "O",
+      "C",
+      "O"
+    ],
+    "bonds": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "coordinates": [
+      [
+        -1.3180919885635376,
+        0.1134558916091919,
+        -1.7962366342544556
+      ],
+      [
+        -0.2719227373600006,
+        0.8007618188858032,
+        -1.210730791091919
+      ],
+      [
+        0.30848222970962524,
+        0.32599228620529175,
+        0.042552705854177475
+      ],
+      [
+        0.532412588596344,
+        1.3315566778182983,
+        1.0919597148895264
+      ],
+      [
+        0.06829813867807388,
+        -1.1400212049484253,
+        0.3004225790500641
+      ],
+      [
+        0.6808217763900757,
+        -1.4317452907562256,
+        1.5720322132110596
+      ]
+    ]
+  },
+  "scope": "ETKDG/MMFF computational conformers only. Coarse distance screen, not stability, stereochemistry, synthesis, novelty or experimental validation.",
+  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51761767526",
+  "source_commit": "7ca1c10ba35cdcf780bab0b8c3ff56faaa0a1361"
+}

@@ -38,7 +38,7 @@ The dataset contains 1,030 measured concrete strengths, not material thermal res
 Direct BLS and FRED sources with dated snapshot fallback; actual supplier prices and verified product EPDs are not claimed. See [market provenance](docs/MARKET.md).
 
 ## Additional geometry and physics research
-A separate fixed-topology glycerol heavy-atom coordinate diffusion experiment uses RDKit-computed ETKDG/MMFF conformers. It is not a de novo molecule generator or experimental validation. The layered thermal solver uses an implicit conservative finite-volume method for constant material properties and fixed temperatures; it does not certify fire or mechanical performance.
+A separate fixed-topology glycerol heavy-atom coordinate diffusion experiment uses RDKit-computed ETKDG/MMFF conformers. Its held-out denoising MSE was 0.20734; 105 of 128 generated geometries passed a coarse distance screen. The actual generated heavy-atom coordinates are visualized in the web UI. [Report](benchmarks/molecular-report.json) · [workflow](https://github.com/Mustafa-elsherif/strataforge/actions/runs/51761767526). It is not a de novo molecule generator or experimental validation. The layered thermal solver uses an implicit conservative finite-volume method for constant material properties and fixed temperatures; it does not certify fire or mechanical performance.
 
 ## Tests
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q`
