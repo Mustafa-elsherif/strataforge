@@ -1,0 +1,37 @@
+{
+  "source": "UCI 10.24432/C5PK67 measured data",
+  "rows": 1030,
+  "train": 653,
+  "calibration": 185,
+  "test": 192,
+  "split": "recipe-group-disjoint 60/20/20 approximately",
+  "nominal_coverage": 0.9,
+  "conformal_radius_mpa": 11.456032552942041,
+  "test_coverage": 0.96875,
+  "ensemble": {
+    "mae": 3.9902417907199372,
+    "rmse": 5.315001720735552,
+    "r2": 0.8821479235600532
+  },
+  "baselines": {
+    "ridge": {
+      "mae": 7.741091105934991,
+      "rmse": 9.869472563600807,
+      "r2": 0.5936331167645668
+    },
+    "extra_trees": {
+      "mae": 4.116043761664472,
+      "rmse": 5.468990804062441,
+      "r2": 0.8752200503367956
+    },
+    "hist_gradient": {
+      "mae": 4.181427199651002,
+      "rmse": 5.610332309300323,
+      "r2": 0.8686870397780481
+    }
+  },
+  "ood_threshold": 1.6769910751522235,
+  "limitations": "Conformal coverage is marginal under exchangeability; optimizer-selected or out-of-domain candidates have no guarantee. No external lab validation.",
+  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51759265668",
+  "source_commit": "c8f34ef79807990e7ecc998927ea7b16f1c98e59"
+}

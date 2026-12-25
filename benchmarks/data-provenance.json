@@ -1,0 +1,7 @@
+{
+  "archive_sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+  "csv_sha256": "3c6675209cd07c5de59ffcdf33f0044b777e6387af8de8a17813b0aee10a021e",
+  "doi": "10.24432/C5PK67",
+  "rows": 1030,
+  "source": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip"
+}
