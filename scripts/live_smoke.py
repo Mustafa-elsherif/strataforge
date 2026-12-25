@@ -1,0 +1,25 @@
+"""Exercise the public measured-data service with non-confidential research inputs."""
+import json,time,os
+from urllib.request import Request,urlopen
+
+url=os.getenv("STRATAFORGE_TEST_URL","https://strataforge-demo.onrender.com")
+def call(path,body=None):
+    data=None if body is None else json.dumps(body).encode()
+    with urlopen(Request(url+path,data=data,headers={"Content-Type":"application/json","User-Agent":"StrataForge smoke test"}),timeout=90) as r:return json.load(r)
+for i in range(12):
+    try:
+        h=call("/health")
+        if h["status"]=="ok" and "UCI measured" in h["source"]:break
+    except Exception as e:print("Cloud readiness:",type(e).__name__)
+    time.sleep(8)
+else:raise RuntimeError("Measured deployment unavailable")
+b=call("/api/benchmark")
+assert b["rows"]==1030 and "SYNTHETIC" not in b["source"]
+r=call("/api/discover",{"target_mpa":15,"count":1500,"max_cost":500,"max_carbon":1000})
+assert r["evaluated"]>0 and r["candidates"]
+for c in r["candidates"]:
+    assert c["lower_mpa"]>=15 and not c["out_of_domain"] and c["status"]=="LAB_VALIDATION_REQUIRED"
+s=call("/api/simulate",{"masses":[r["candidates"][0]["ingredients"][k] for k in ["cement","slag","fly_ash","water","superplasticizer","coarse_aggregate","fine_aggregate"]]})
+assert abs(sum(s["volume_fractions"])-1)<1e-9 and s["reuss_gpa"]<=s["voigt_gpa"]
+assert call("/api/graph")["nodes"]
+print("LIVE_VERIFIED="+json.dumps({"rows":b["rows"],"evaluated":r["evaluated"],"feasible":r["feasible"],"returned":len(r["candidates"]),"ensemble":b["ensemble"],"coverage":b["test_coverage"],"simulation":True,"graph":True}))

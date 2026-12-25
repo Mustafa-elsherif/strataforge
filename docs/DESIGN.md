@@ -1,0 +1,2 @@
+# Design
+StrataForge uses an original scientific editorial identity: carbon-green surfaces, mineral yellow-green accent, warm copper data markers, Manrope and IBM Plex Mono. The layout prioritizes objectives, a four-stage deterministic research workflow, interactive Pareto results, composition visualization, and scientific provenance. No third-party template or branding. The hero and rotating phase schematic are original vector/canvas graphics, not microscopy or molecular coordinates. Google Fonts are fetched by browsers; system fallbacks are provided.
