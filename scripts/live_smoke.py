@@ -1,11 +1,19 @@
 """Exercise the public measured-data service with non-confidential research inputs."""
 import json,time,os
+from urllib.error import HTTPError
 from urllib.request import Request,urlopen
 
 url=os.getenv("STRATAFORGE_TEST_URL","https://strataforge-demo.onrender.com")
 def call(path,body=None):
     data=None if body is None else json.dumps(body).encode()
-    with urlopen(Request(url+path,data=data,headers={"Content-Type":"application/json","User-Agent":"StrataForge smoke test"}),timeout=90) as r:return json.load(r)
+    request=Request(url+path,data=data,headers={"Content-Type":"application/json","User-Agent":"StrataForge smoke test"})
+    for left in range(9,-1,-1):
+        try:
+            with urlopen(request,timeout=90) as r:return json.load(r)
+        except HTTPError as e:
+            # A push starts this check and a new deployment together, and the host answers 502 while it changes over.
+            if e.code not in (502,503,504) or not left:raise
+            time.sleep(12)
 for i in range(12):
     try:
         h=call("/health")
