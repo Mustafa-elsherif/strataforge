@@ -1,0 +1,2 @@
+# Security
+Public research demo only; do not submit confidential formulations or proprietary data. No accounts, secrets or persistent user storage in the prototype. API payload fields and candidate counts are bounded, but external gateway rate limiting, authentication, tenant isolation and production hardening are required before enterprise use. The application makes no automated physical or manufacturing actions. Report issues privately to the project owner.
