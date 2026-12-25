@@ -31,4 +31,11 @@ if h.get('version')=='0.2.0':
     assert len(market['series'])==2
     print('MARKET_STATUS='+json.dumps(market))
     print('V2_VERIFIED=thermal, review, market endpoint')
+    try: models=call('/api/models')
+    except Exception: models={}
+    if all(models.get(k) for k in ('pinn','gnn','diffusion')):
+        p=call('/api/pinn',{'time':.5});assert p['rmse']<.03
+        c=call('/api/crystals/0');assert c['prediction_cm_1']>0
+        d=call('/api/diffusion',{'count':64,'target_mpa':10,'max_cost':500,'max_carbon':1000});assert d['generated']==64
+        print('LEARNED_LIVE='+json.dumps({'pinn_rmse':p['rmse'],'crystal':c,'diffusion':d}))
 print("LIVE_VERIFIED="+json.dumps({"rows":b["rows"],"evaluated":r["evaluated"],"feasible":r["feasible"],"returned":len(r["candidates"]),"ensemble":b["ensemble"],"coverage":b["test_coverage"],"simulation":True,"graph":True}))

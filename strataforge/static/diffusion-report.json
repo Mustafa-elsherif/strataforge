@@ -5,8 +5,8 @@
   "generated": 512,
   "screening_pass": 223,
   "screening_fraction": 0.435546875,
-  "last_noise_mse": 0.33507946133613586,
+  "last_noise_mse": 0.33507949113845825,
   "scope": "Offline composition vectors only, not molecular or crystal diffusion; no claim of novelty, strength or practical feasibility",
-  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51760515317",
-  "source_commit": "21aa6d72c454eb8fee5de6eef34a4a58a000f5c6"
+  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51761013123",
+  "source_commit": "354a33cdd73d9aec160129b792c25bb6c3fd30f2"
 }

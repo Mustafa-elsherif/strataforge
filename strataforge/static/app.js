@@ -23,3 +23,5 @@ $('runPinn').onclick=async()=>{try{const d=await api('/api/pinn',{time:Number($(
 $('runCrystal').onclick=async()=>{try{const d=await api('/api/crystals/'+$('crystalCase').value);set('crystalText',d.formula+' · Predicted '+d.prediction_cm_1.toFixed(1)+' cm⁻¹ · DFPT target '+d.target_cm_1.toFixed(1)+' cm⁻¹. '+d.scope)}catch(e){set('crystalText',e.message)}};
 $('runDiffusion').onclick=async()=>{const b=$('runDiffusion');b.disabled=true;try{const d=Object.fromEntries(new FormData($('form')));const r=await api('/api/diffusion',{count:128,seed:42,...Object.fromEntries(['target_mpa','age_days','max_cost','max_carbon'].map(k=>[k,Number(d[k])]))});set('diffusionText',r.generated+' generated / '+r.screened+' in preliminary bounds / '+r.feasible+' passed model and scenario screening. '+r.scope)}catch(e){set('diffusionText',e.message)}finally{b.disabled=false}};
 initLearned();
+
+api('/static/llm-report.json').then(d=>set('llmEvidence',d.model+' · '+d.responses_generated+' offline research review responses. Not a live agent or validated narrative.')).catch(()=>set('llmEvidence','Offline reviewer report unavailable.'));

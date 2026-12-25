@@ -8,6 +8,6 @@
   "median_baseline_mae_cm_1": 299.1158752441406,
   "split": "reduced-formula grouped holdout, custom not official Matbench folds",
   "scope": "DFPT-derived phonon peak; not experimental measurements or concrete strength; <=48 sites, no periodic self-images",
-  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51760515317",
-  "source_commit": "21aa6d72c454eb8fee5de6eef34a4a58a000f5c6"
+  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51761013123",
+  "source_commit": "354a33cdd73d9aec160129b792c25bb6c3fd30f2"
 }

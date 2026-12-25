@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "roles": [
+    "property analyst",
+    "economic reviewer",
+    "scientific critic"
+  ],
+  "responses_generated": 3,
+  "scope": "Offline generated commentary, not validated claims, no autonomous tools or actions",
+  "workflow": "https://github.com/Mustafa-elsherif/strataforge/actions/runs/51761013103"
+}
